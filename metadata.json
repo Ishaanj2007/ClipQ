@@ -1,6 +1,0 @@
-{
-  "name": "ClipQ",
-  "description": "Minimal native Android timed clipboard queue utility with configurable cleanup filters, monotonic delayed-first-copy scheduling, notification controls, and optional floating overlay.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
