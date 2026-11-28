@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ClipQ</string>
+    <string name="app_subtitle">Timed clipboard queue</string>
+
+    <!-- Header & Appearance -->
+    <string name="section_appearance">Appearance</string>
+    <string name="theme_mode_system">System</string>
+    <string name="theme_mode_light">Light</string>
+    <string name="theme_mode_dark">Dark</string>
+    <string name="dynamic_color_title">Dynamic colour</string>
+    <string name="dynamic_color_subtitle">Match wallpaper palette on Android 12+</string>
+    <string name="dynamic_color_unavailable">Requires Android 12 or newer</string>
+    <string name="floating_overlay_title">Floating play/pause control</string>
+    <string name="floating_overlay_subtitle">Compact draggable toggle over other apps</string>
+    <string name="floating_overlay_permission_required">Overlay permission needed to show floating control</string>
+    <string name="floating_overlay_grant_button">Grant</string>
+    <string name="floating_overlay_reopen">Show overlay</string>
+
+    <!-- Queue Editor -->
+    <string name="section_queue_editor">Username Queue</string>
+    <string name="editor_placeholder">Paste usernames or text entries here&#8230;\nExample:\n1. @ishaan\n@another_user\nIshaan$133 ishaan#155</string>
+    <string name="editor_entries_count">%1$d entries</string>
+    <string name="editor_entries_count_singular">1 entry</string>
+    <string name="editor_chars_count">%1$d chars</string>
+    <string name="action_format_lines">Format as lines</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_import_txt">Import TXT</string>
+    <string name="action_select_all">Select all</string>
+    <string name="action_paste">Paste</string>
+
+    <!-- Cleanup Filters -->
+    <string name="section_cleanup_filters">Cleanup Filters</string>
+    <string name="filter_split_same_line_title">Split entries on the same line</string>
+    <string name="filter_split_same_line_subtitle">Preserves $, #, _ and . inside entries</string>
+    <string name="filter_separators_label">Separators</string>
+    <string name="sep_spaces">Spaces</string>
+    <string name="sep_tabs">Tabs</string>
+    <string name="sep_commas">Commas</string>
+    <string name="sep_semicolons">Semicolons</string>
+    <string name="sep_pipes">Pipes</string>
+    <string name="filter_remove_numbering_title">Remove list numbering</string>
+    <string name="filter_remove_numbering_subtitle">Strips prefixes like 1., 02), (3), -, &#8226;</string>
+    <string name="filter_remove_at_title">Remove leading @</string>
+    <string name="filter_remove_at_subtitle">Converts @username to username</string>
+    <string name="filter_remove_duplicates_title">Remove duplicate entries</string>
+    <string name="filter_remove_duplicates_subtitle">Case-insensitive, keeps first spelling and order</string>
+    <string name="filter_remove_blanks_title">Remove blank entries</string>
+    <string name="filter_remove_blanks_subtitle">Drops empty and whitespace-only lines</string>
+    <string name="filter_clean_instagram_title">Clean Instagram profile URLs</string>
+    <string name="filter_clean_instagram_subtitle">Extracts username from instagram.com links</string>
+    <string name="filter_trim_whitespace_title">Trim surrounding whitespace</string>
+    <string name="filter_trim_whitespace_subtitle">Removes leading and trailing spaces per entry</string>
+
+    <!-- Timer Configuration -->
+    <string name="section_timer_config">Timer Interval</string>
+    <string name="timer_seconds_label">Seconds</string>
+    <string name="timer_milliseconds_label">Milliseconds</string>
+    <string name="timer_summary_format">Interval: %1$s &#8226; First copy waits full interval</string>
+    <string name="timer_invalid_interval">Set an interval of at least 100 ms</string>
+    <string name="preset_1s">1s</string>
+    <string name="preset_3s">3s</string>
+    <string name="preset_5s">5s</string>
+    <string name="preset_10s">10s</string>
+
+    <!-- Queue Preview -->
+    <string name="section_queue_preview">Queue Preview</string>
+    <string name="preview_empty">No entries ready. Paste text or import a .txt file above.</string>
+    <string name="preview_show_all">Show all (%1$d)</string>
+    <string name="preview_show_less">Show less</string>
+
+    <!-- Playback Controls & Status -->
+    <string name="section_playback">Queue Playback</string>
+    <string name="action_start">Start</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_skip_next">Skip next</string>
+    <string name="action_stop">Stop</string>
+    <string name="status_idle">Ready</string>
+    <string name="status_running">Running</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_completed">Completed</string>
+    <string name="status_error">Clipboard blocked</string>
+    <string name="progress_label">Progress</string>
+    <string name="next_copy_label">Next copy</string>
+    <string name="remaining_entries_label">Remaining</string>
+    <string name="countdown_ready_hint">Starts after %1$s</string>
+    <string name="countdown_done">&#8212;</string>
+    <string name="clipboard_background_note">Android 10+ may restrict background clipboard writes on some devices while another app is active.</string>
+    <string name="clipboard_write_failed">Clipboard write was blocked or failed on entry %1$d. Return briefly to ClipQ or retry.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_progress_name">Clipboard Queue Progress</string>
+    <string name="notif_channel_progress_desc">Silent persistent controls while ClipQ copies entries</string>
+    <string name="notif_channel_complete_name">Queue Completion Alerts</string>
+    <string name="notif_channel_complete_desc">Alerts when ClipQ finishes copying all queued entries</string>
+    <string name="notif_running_text">Copying username %1$d of %2$d</string>
+    <string name="notif_waiting_first_text">Waiting to copy username 1 of %1$d</string>
+    <string name="notif_paused_text">Paused &#8226; %1$d of %2$d copied</string>
+    <string name="notif_completed_text">Completed &#8226; Copied %1$d of %2$d entries</string>
+    <string name="notif_error_text">Clipboard write restricted at entry %1$d of %2$d</string>
+
+    <!-- Content Descriptions & Messages -->
+    <string name="cd_app_icon">ClipQ icon</string>
+    <string name="cd_overlay_toggle">Toggle queue play or pause</string>
+    <string name="cd_overlay_hide">Hide floating control</string>
+    <string name="msg_formatted_lines">Formatted %1$d entries into lines</string>
+    <string name="msg_cleared_editor">Editor cleared</string>
+    <string name="msg_imported_file">Imported %1$d characters from file</string>
+    <string name="msg_import_failed">Unable to read selected text file</string>
+    <string name="msg_clipboard_empty">System clipboard has no text to paste</string>
+    <string name="msg_pasted_clipboard">Pasted from clipboard</string>
+    <string name="msg_empty_queue">Add at least one entry before starting</string>
+    <string name="msg_notification_denied">Notification permission denied; queue will run without status bar controls</string>
+</resources>

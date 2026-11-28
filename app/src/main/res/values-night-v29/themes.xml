@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ClipQ" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/clipq_obsidian_dark</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

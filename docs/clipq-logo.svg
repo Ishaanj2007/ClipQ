@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="ClipQ Logo">
+  <!-- Rounded square Forest Sage badge -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#2F5D46" />
+
+  <!-- Top clipboard clasp -->
+  <rect x="49" y="24" width="30" height="12" rx="5" fill="#F6F5F0" />
+
+  <!-- Clipboard outer frame -->
+  <rect x="33" y="31" width="62" height="70" rx="10" fill="none" stroke="#F6F5F0" stroke-width="6.5" />
+
+  <!-- Queue row 1 -->
+  <circle cx="48.5" cy="52" r="3.4" fill="#F6F5F0" />
+  <rect x="57" y="49.2" width="24" height="5.6" rx="2.8" fill="#F6F5F0" />
+
+  <!-- Queue row 2 -->
+  <circle cx="48.5" cy="66" r="3.4" fill="#F6F5F0" />
+  <rect x="57" y="63.2" width="24" height="5.6" rx="2.8" fill="#F6F5F0" />
+
+  <!-- Queue row 3 -->
+  <circle cx="48.5" cy="80" r="3.4" fill="#F6F5F0" />
+  <rect x="57" y="77.2" width="17" height="5.6" rx="2.8" fill="#F6F5F0" />
+</svg>
