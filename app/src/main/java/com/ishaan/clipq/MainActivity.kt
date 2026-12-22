@@ -21,8 +21,11 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -32,10 +35,14 @@ import com.ishaan.clipq.data.preferences.ClipQPreferencesDataStore
 import com.ishaan.clipq.data.preferences.clipQDataStore
 import com.ishaan.clipq.data.repository.DefaultClipQPreferencesRepository
 import com.ishaan.clipq.service.ClipboardQueueService
+import com.ishaan.clipq.ui.components.UpdateAvailableDialog
 import com.ishaan.clipq.ui.screens.ClipQScreen
 import com.ishaan.clipq.ui.screens.ClipQViewModel
 import com.ishaan.clipq.ui.theme.ClipQTheme
 import com.ishaan.clipq.ui.theme.isDarkThemeForMode
+import com.ishaan.clipq.update.GitHubReleaseInfo
+import com.ishaan.clipq.update.GitHubUpdateChecker
+import com.ishaan.clipq.update.UpdateCheckResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -63,6 +70,12 @@ class MainActivity : ComponentActivity() {
             val snackbarHostState = remember { SnackbarHostState() }
             val scope = rememberCoroutineScope()
             val lifecycleOwner = LocalLifecycleOwner.current
+
+            var isCheckingUpdate by remember { mutableStateOf(false) }
+            var availableRelease by remember { mutableStateOf<GitHubReleaseInfo?>(null) }
+            var isDownloadingUpdate by remember { mutableStateOf(false) }
+            var downloadProgress by remember { mutableFloatStateOf(0f) }
+            var downloadError by remember { mutableStateOf<String?>(null) }
 
             DisposableEffect(lifecycleOwner) {
                 val observer = LifecycleEventObserver { _, event ->
@@ -258,8 +271,89 @@ class MainActivity : ComponentActivity() {
                             this@MainActivity,
                             ClipboardQueueService.ACTION_STOP
                         )
+                    },
+                    currentVersion = BuildConfig.VERSION_NAME,
+                    isCheckingUpdate = isCheckingUpdate,
+                    onCheckForUpdates = {
+                        if (!isCheckingUpdate) {
+                            isCheckingUpdate = true
+                            scope.launch {
+                                when (val result = GitHubUpdateChecker.checkForUpdate(BuildConfig.VERSION_NAME)) {
+                                    is UpdateCheckResult.UpdateAvailable -> {
+                                        downloadError = null
+                                        downloadProgress = 0f
+                                        availableRelease = result.release
+                                    }
+                                    is UpdateCheckResult.UpToDate -> {
+                                        snackbarHostState.showSnackbar(
+                                            getString(R.string.updates_up_to_date, result.currentVersion)
+                                        )
+                                    }
+                                    is UpdateCheckResult.Error -> {
+                                        snackbarHostState.showSnackbar(
+                                            getString(R.string.updates_check_failed, result.message)
+                                        )
+                                    }
+                                }
+                                isCheckingUpdate = false
+                            }
+                        }
                     }
                 )
+
+                val release = availableRelease
+                if (release != null) {
+                    UpdateAvailableDialog(
+                        release = release,
+                        currentVersion = BuildConfig.VERSION_NAME,
+                        isDownloading = isDownloadingUpdate,
+                        downloadProgress = downloadProgress,
+                        downloadError = downloadError,
+                        onDownloadAndInstall = {
+                            val apkUrl = release.apkDownloadUrl ?: return@UpdateAvailableDialog
+                            if (!GitHubUpdateChecker.canRequestPackageInstalls(this@MainActivity)) {
+                                downloadError = getString(R.string.updates_install_permission)
+                                GitHubUpdateChecker.openInstallUnknownAppsSettings(this@MainActivity)
+                                return@UpdateAvailableDialog
+                            }
+                            isDownloadingUpdate = true
+                            downloadError = null
+                            downloadProgress = 0f
+                            scope.launch {
+                                val fileResult = GitHubUpdateChecker.downloadApk(
+                                    context = this@MainActivity,
+                                    downloadUrl = apkUrl,
+                                    fileName = release.apkFileName ?: "ClipQ-${release.versionName}.apk",
+                                    onProgress = { progress -> downloadProgress = progress }
+                                )
+                                isDownloadingUpdate = false
+                                fileResult.fold(
+                                    onSuccess = { apkFile ->
+                                        val launched = GitHubUpdateChecker.launchApkInstaller(
+                                            this@MainActivity,
+                                            apkFile
+                                        )
+                                        if (!launched) {
+                                            downloadError = getString(R.string.updates_installer_failed)
+                                        }
+                                    },
+                                    onFailure = { error ->
+                                        downloadError = error.localizedMessage
+                                            ?: getString(R.string.updates_installer_failed)
+                                    }
+                                )
+                            }
+                        },
+                        onOpenReleasePage = {
+                            GitHubUpdateChecker.openInBrowser(this@MainActivity, release.htmlUrl)
+                        },
+                        onDismiss = {
+                            availableRelease = null
+                            downloadError = null
+                            downloadProgress = 0f
+                        }
+                    )
+                }
             }
         }
     }

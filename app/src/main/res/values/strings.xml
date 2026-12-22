@@ -115,4 +115,20 @@
     <string name="msg_pasted_clipboard">Pasted from clipboard</string>
     <string name="msg_empty_queue">Add at least one entry before starting</string>
     <string name="msg_notification_denied">Notification permission denied; queue will run without status bar controls</string>
+
+    <!-- GitHub Updates -->
+    <string name="updates_title">App updates</string>
+    <string name="updates_subtitle">Current version v%1$s</string>
+    <string name="updates_check_button">Check</string>
+    <string name="updates_checking">Checking&#8230;</string>
+    <string name="updates_up_to_date">You are on the latest version (v%1$s)</string>
+    <string name="updates_check_failed">Update check failed: %1$s</string>
+    <string name="updates_install_permission">Allow installing unknown apps to update ClipQ, then tap Install again.</string>
+    <string name="updates_installer_failed">Could not start installer. Try opening the release on GitHub.</string>
+    <string name="update_dialog_title">Update v%1$s available</string>
+    <string name="update_dialog_versions">Installed: v%1$s &#8594; Latest: v%2$s</string>
+    <string name="update_downloading">Downloading APK&#8230; %1$d%%</string>
+    <string name="update_action_install">Download &amp; Install</string>
+    <string name="update_action_open_github">Open GitHub</string>
+    <string name="update_action_later">Later</string>
 </resources>

@@ -60,6 +60,9 @@ fun ClipQScreen(
     onResumeQueue: () -> Unit,
     onSkipNext: () -> Unit,
     onStopQueue: () -> Unit,
+    currentVersion: String = "",
+    isCheckingUpdate: Boolean = false,
+    onCheckForUpdates: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val scrollState = rememberScrollState()
@@ -113,7 +116,10 @@ fun ClipQScreen(
                     onDynamicColorChange = onDynamicColorChange,
                     onFloatingOverlayToggle = onFloatingOverlayToggle,
                     onRequestOverlayPermission = onRequestOverlayPermission,
-                    onReopenOverlay = onReopenOverlay
+                    onReopenOverlay = onReopenOverlay,
+                    currentVersion = currentVersion,
+                    isCheckingUpdate = isCheckingUpdate,
+                    onCheckForUpdates = onCheckForUpdates
                 )
 
                 SectionDivider()

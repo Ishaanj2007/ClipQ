@@ -37,6 +37,9 @@ fun AppearanceSettingsSection(
     onFloatingOverlayToggle: (Boolean) -> Unit,
     onRequestOverlayPermission: () -> Unit,
     onReopenOverlay: () -> Unit,
+    currentVersion: String = "",
+    isCheckingUpdate: Boolean = false,
+    onCheckForUpdates: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -160,6 +163,52 @@ fun AppearanceSettingsSection(
                 ) {
                     Text(
                         text = stringResource(R.string.floating_overlay_reopen),
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                }
+            }
+        }
+
+        if (currentVersion.isNotBlank()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.updates_title),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = stringResource(R.string.updates_subtitle, currentVersion),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                OutlinedButton(
+                    onClick = onCheckForUpdates,
+                    enabled = !isCheckingUpdate,
+                    shape = MaterialTheme.shapes.small,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("check_updates_button")
+                ) {
+                    Text(
+                        text = if (isCheckingUpdate) {
+                            stringResource(R.string.updates_checking)
+                        } else {
+                            stringResource(R.string.updates_check_button)
+                        },
                         style = MaterialTheme.typography.labelLarge
                     )
                 }
