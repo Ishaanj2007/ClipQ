@@ -9,7 +9,7 @@
 ![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B-2F5D46?style=flat-square)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-2F5D46?style=flat-square)
 ![Design](https://img.shields.io/badge/Design-Material%203-2F5D46?style=flat-square)
-![Version](https://img.shields.io/badge/Version-1.3.0-4C6054?style=flat-square)
+![Version](https://img.shields.io/badge/Version-1.1.1-4C6054?style=flat-square)
 
 </div>
 
@@ -45,8 +45,8 @@ Interval: 3.0s
 - **Skip Next & Stop:** Skip copies the next entry immediately as an explicit user action and schedules a fresh interval for the entry after it.
 
 ### Username Queue Editor & Cleanup Filters
-- **Multiline Editor:** Live processed entry count and character count, **Format as lines**, **Paste**, zero-permission **Import TXT** (Android Storage Access Framework), **Select all**, and **Clear**.
-- **7 Independently Configurable Filters:**
+- **Expandable Multiline Editor:** Toggle **Expand box / Collapse box** for comfortable editing of long lists, live item and character counts, **Format lines**, **Paste**, zero-permission **Import TXT** (Android Storage Access Framework), **Select all**, and **Clear**.
+- **7 Independently Configurable Filters (collapsible for a cleaner UI):**
   1. **Split entries on the same line** — toggleable separators (`Spaces`, `Tabs`, `Commas`, `Semicolons`, `Pipes`) while preserving `$`, `#`, `_`, and `.` inside entries.
   2. **Remove list numbering** — strips prefixes such as `1.`, `02)`, `(3)`, `-`, and `•` without altering numbers inside usernames.
   3. **Remove leading `@`** — converts `@username` to `username`.
@@ -61,6 +61,10 @@ Interval: 3.0s
 - **Persistent Foreground Service (`specialUse`):** Silent ongoing progress notification (`Copying username X of Y`) with direct **Pause / Resume**, **Skip next**, and **Stop** actions that work without opening the app, plus a completion alert when all entries finish.
 - **Lock-Screen Safe:** Notifications never display actual username strings.
 - **Optional Floating Play/Pause Control:** Off by default. When enabled and granted overlay permission, displays a compact, draggable circular play/pause button over other apps with a one-tap hide control.
+
+### In-App GitHub Update Checker
+- Checks the latest release on [GitHub Releases](https://github.com/Ishaanj2007/ClipQ/releases) right from **Appearance → App updates**.
+- Displays release notes when a newer version is available and supports downloading & launching the APK installer in-app (or opening the release page on GitHub).
 
 ### Appearance & Theming
 - **System, Light & Dark Modes:** Built with a cohesive Forest Sage Green and warm stone palette, plus optional Material You **Dynamic Colour** on Android 12+.
@@ -105,7 +109,7 @@ ClipQ follows clean MVVM separation with pure, testable domain logic decoupled f
 | Property | Value |
 | :--- | :--- |
 | **Application ID / Namespace** | `com.ishaan.clipq` |
-| **Version** | `1.3.0` (`versionCode = 13`) |
+| **Version** | `1.1.1` (`versionCode = 2`) |
 | **Min SDK** | Android 8.0 (API 26) |
 | **Target / Compile SDK** | API 36 |
 | **Language & UI** | Kotlin, Jetpack Compose, Material 3 |
@@ -150,6 +154,8 @@ app/build/outputs/apk/debug/app-debug.apk
 | `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_SPECIAL_USE` | Keeps the user-initiated timed queue running reliably with visible status controls. |
 | `POST_NOTIFICATIONS` | Displays silent queue progress controls and completion alerts on Android 13+. |
 | `SYSTEM_ALERT_WINDOW` | Optional, requested only if you enable the floating play/pause control. |
+| `INTERNET` | Used only when you tap **Check** under **App updates** to query GitHub Releases and download an APK. |
+| `REQUEST_INSTALL_PACKAGES` | Optional, requested only when installing a downloaded ClipQ update APK. |
 
 - **Zero storage permissions:** `.txt` file import uses Android's Storage Access Framework (`OpenDocument`).
 - **Zero background clipboard reading:** ClipQ writes via `ClipboardManager.setPrimaryClip(...)` and only reads the clipboard when you explicitly tap **Paste**.
