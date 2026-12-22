@@ -36,6 +36,21 @@ Interval: 3.0s
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/01-home-dark.jpg" alt="ClipQ Home (Dark Mode)" width="22%" />
+  <img src="docs/screenshots/02-home-light.jpg" alt="ClipQ Home (Light Mode)" width="22%" />
+  <img src="docs/screenshots/03-expandable-editor.jpg" alt="ClipQ Expandable Username Editor" width="22%" />
+  <img src="docs/screenshots/04-cleanup-filters.jpg" alt="ClipQ Cleanup Filters" width="22%" />
+</p>
+
+| Dark Mode (Home & Playback) | Light Mode (Home & Playback) | Expandable Editor | Cleanup Filters |
+| :---: | :---: | :---: | :---: |
+| Appearance, App updates, Playback & Queue Preview | Material You Dynamic Colour light theme | Resizable username input box & actions | All 7 configurable cleanup filters & separators |
+
+---
+
 ## Features
 
 ### Monotonic Timing & Playback
