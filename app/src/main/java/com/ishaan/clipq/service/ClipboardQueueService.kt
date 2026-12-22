@@ -104,6 +104,11 @@ class ClipboardQueueService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
+        val status = timerEngine.state.value.status
+        if (status == QueueStatus.RUNNING || status == QueueStatus.PAUSED) {
+            timerEngine.stop()
+            QueueStateHolder.updateQueueState(timerEngine.state.value)
+        }
         overlayController.hide()
         QueueStateHolder.updateOverlayVisible(false)
         serviceScope.cancel()
@@ -244,7 +249,7 @@ class ClipboardQueueService : Service() {
             val intent = Intent(context, ClipboardQueueService::class.java).apply {
                 this.action = action
             }
-            context.startService(intent)
+            runCatching { context.startService(intent) }
         }
     }
 }

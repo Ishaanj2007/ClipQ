@@ -13,11 +13,15 @@ import com.ishaan.clipq.data.models.TimerConfig
 import com.ishaan.clipq.data.repository.ClipQPreferencesRepository
 import com.ishaan.clipq.data.repository.QueueStateHolder
 import com.ishaan.clipq.domain.parser.QueueParser
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -46,21 +50,32 @@ class ClipQViewModel(
     private val secondsInputFlow = MutableStateFlow("3")
     private val millisecondsInputFlow = MutableStateFlow("0")
     private val overlayPermissionFlow = MutableStateFlow(false)
+    private var hasUserEditedTimer = false
+    private var draftPersistJob: Job? = null
+
+    private val parsedEntriesFlow = combine(
+        editorValueFlow.map { it.text }.distinctUntilChanged(),
+        preferencesRepository.preferences.map { it.filterConfig }.distinctUntilChanged()
+    ) { rawText, filterConfig ->
+        QueueParser.parse(rawText, filterConfig)
+    }.distinctUntilChanged()
 
     private data class LocalInputs(
         val editorValue: TextFieldValue,
         val secondsInput: String,
         val millisecondsInput: String,
-        val hasOverlayPermission: Boolean
+        val hasOverlayPermission: Boolean,
+        val parsedEntries: List<String>
     )
 
     private val localInputsFlow = combine(
         editorValueFlow,
         secondsInputFlow,
         millisecondsInputFlow,
-        overlayPermissionFlow
-    ) { editor, seconds, millis, hasPermission ->
-        LocalInputs(editor, seconds, millis, hasPermission)
+        overlayPermissionFlow,
+        parsedEntriesFlow
+    ) { editor, seconds, millis, hasPermission, parsedEntries ->
+        LocalInputs(editor, seconds, millis, hasPermission, parsedEntries)
     }
 
     val uiState: StateFlow<ClipQUiState> = combine(
@@ -69,7 +84,6 @@ class ClipQViewModel(
         queueStateFlow,
         overlayVisibleFlow
     ) { prefs: ClipQPreferences, local: LocalInputs, queueState: QueueState, overlayVisible: Boolean ->
-        val parsed = QueueParser.parse(local.editorValue.text, prefs.filterConfig)
         val parsedSeconds = local.secondsInput.toIntOrNull() ?: 0
         val parsedMillis = local.millisecondsInput.toIntOrNull() ?: 0
         val timerConfig = TimerConfig(
@@ -84,7 +98,7 @@ class ClipQViewModel(
             isOverlayVisible = overlayVisible,
             editorValue = local.editorValue,
             filterConfig = prefs.filterConfig,
-            parsedEntries = parsed,
+            parsedEntries = local.parsedEntries,
             secondsInput = local.secondsInput,
             millisecondsInput = local.millisecondsInput,
             timerConfig = timerConfig,
@@ -105,8 +119,10 @@ class ClipQViewModel(
                     selection = TextRange(saved.rawDraftText.length)
                 )
             }
-            secondsInputFlow.value = saved.timerConfig.sanitizedSeconds.toString()
-            millisecondsInputFlow.value = saved.timerConfig.sanitizedMilliseconds.toString()
+            if (!hasUserEditedTimer) {
+                secondsInputFlow.value = saved.timerConfig.sanitizedSeconds.toString()
+                millisecondsInputFlow.value = saved.timerConfig.sanitizedMilliseconds.toString()
+            }
         }
     }
 
@@ -114,9 +130,22 @@ class ClipQViewModel(
         val textChanged = newValue.text != editorValueFlow.value.text
         editorValueFlow.value = newValue
         if (textChanged) {
-            viewModelScope.launch {
-                preferencesRepository.updateRawDraftText(newValue.text)
-            }
+            scheduleDraftPersist(newValue.text)
+        }
+    }
+
+    private fun scheduleDraftPersist(text: String) {
+        draftPersistJob?.cancel()
+        draftPersistJob = viewModelScope.launch {
+            delay(180L)
+            preferencesRepository.updateRawDraftText(text)
+        }
+    }
+
+    private fun persistDraftImmediately(text: String) {
+        draftPersistJob?.cancel()
+        draftPersistJob = viewModelScope.launch {
+            preferencesRepository.updateRawDraftText(text)
         }
     }
 
@@ -128,17 +157,13 @@ class ClipQViewModel(
             text = formatted,
             selection = TextRange(formatted.length)
         )
-        viewModelScope.launch {
-            preferencesRepository.updateRawDraftText(formatted)
-        }
+        persistDraftImmediately(formatted)
         return count
     }
 
     fun clearEditor() {
         editorValueFlow.value = TextFieldValue("")
-        viewModelScope.launch {
-            preferencesRepository.updateRawDraftText("")
-        }
+        persistDraftImmediately("")
     }
 
     fun selectAllEditorText() {
@@ -162,9 +187,7 @@ class ClipQViewModel(
             text = updated,
             selection = TextRange(cursor)
         )
-        viewModelScope.launch {
-            preferencesRepository.updateRawDraftText(updated)
-        }
+        persistDraftImmediately(updated)
     }
 
     fun replaceWithImportedText(importedText: String) {
@@ -172,9 +195,7 @@ class ClipQViewModel(
             text = importedText,
             selection = TextRange(importedText.length)
         )
-        viewModelScope.launch {
-            preferencesRepository.updateRawDraftText(importedText)
-        }
+        persistDraftImmediately(importedText)
     }
 
     fun onAppearanceModeChange(mode: AppearanceMode) {
@@ -206,6 +227,7 @@ class ClipQViewModel(
     }
 
     fun onSecondsInputChange(raw: String) {
+        hasUserEditedTimer = true
         val digitsOnly = raw.filter { it.isDigit() }.take(4)
         val clamped = digitsOnly.toIntOrNull()?.coerceAtMost(TimerConfig.MAX_SECONDS)
         val display = if (digitsOnly.isEmpty()) "" else clamped.toString()
@@ -217,6 +239,7 @@ class ClipQViewModel(
     }
 
     fun onMillisecondsInputChange(raw: String) {
+        hasUserEditedTimer = true
         val digitsOnly = raw.filter { it.isDigit() }.take(3)
         val clamped = digitsOnly.toIntOrNull()?.coerceAtMost(TimerConfig.MAX_MILLISECONDS)
         val display = if (digitsOnly.isEmpty()) "" else clamped.toString()
@@ -228,6 +251,7 @@ class ClipQViewModel(
     }
 
     fun onSelectPresetSeconds(presetSeconds: Int) {
+        hasUserEditedTimer = true
         val clamped = presetSeconds.coerceIn(1, TimerConfig.MAX_SECONDS)
         secondsInputFlow.value = clamped.toString()
         millisecondsInputFlow.value = "0"

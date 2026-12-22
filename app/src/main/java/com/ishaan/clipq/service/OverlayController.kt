@@ -35,6 +35,8 @@ class OverlayController(
     private val windowManager = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
 
     private var rootContainer: FrameLayout? = null
+    private var mainButtonView: FrameLayout? = null
+    private var closeBadgeView: ImageView? = null
     private var playPauseIcon: ImageView? = null
     private var circleBackground: GradientDrawable? = null
     private var layoutParams: WindowManager.LayoutParams? = null
@@ -186,8 +188,15 @@ class OverlayController(
 
         if (added) {
             rootContainer = container
+            mainButtonView = mainButton
+            closeBadgeView = closeBadge
             layoutParams = params
             updateStatus(status)
+        } else {
+            mainButton.setOnTouchListener(null)
+            closeBadge.setOnClickListener(null)
+            playPauseIcon = null
+            circleBackground = null
         }
     }
 
@@ -205,8 +214,12 @@ class OverlayController(
 
     fun hide() {
         val view = rootContainer ?: return
+        mainButtonView?.setOnTouchListener(null)
+        closeBadgeView?.setOnClickListener(null)
         runCatching { windowManager.removeView(view) }
         rootContainer = null
+        mainButtonView = null
+        closeBadgeView = null
         playPauseIcon = null
         circleBackground = null
         layoutParams = null

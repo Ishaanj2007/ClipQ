@@ -155,16 +155,17 @@ class MainActivity : ComponentActivity() {
                         viewModel.onFloatingOverlayToggle(enabled)
                         val hasPerm = Settings.canDrawOverlays(this@MainActivity)
                         viewModel.updateOverlayPermissionStatus(hasPerm)
+                        val latest = viewModel.uiState.value
                         if (enabled) {
                             if (!hasPerm) {
                                 openOverlayPermissionSettings()
-                            } else if (uiState.queueState.isActive) {
+                            } else if (latest.queueState.isActive) {
                                 ClipboardQueueService.sendAction(
                                     this@MainActivity,
                                     ClipboardQueueService.ACTION_SHOW_OVERLAY
                                 )
                             }
-                        } else if (uiState.queueState.isActive || uiState.isOverlayVisible) {
+                        } else if (latest.queueState.isActive || latest.isOverlayVisible) {
                             ClipboardQueueService.sendAction(
                                 this@MainActivity,
                                 ClipboardQueueService.ACTION_HIDE_OVERLAY
