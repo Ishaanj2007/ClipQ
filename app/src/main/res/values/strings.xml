@@ -18,12 +18,14 @@
     <string name="floating_overlay_reopen">Show overlay</string>
 
     <!-- Queue Editor -->
-    <string name="section_queue_editor">Username Queue</string>
-    <string name="editor_placeholder">Paste usernames or text entries here&#8230;\nExample:\n1. @ishaan\n@another_user\nIshaan$133 ishaan#155</string>
-    <string name="editor_entries_count">%1$d entries</string>
-    <string name="editor_entries_count_singular">1 entry</string>
+    <string name="section_queue_editor">Usernames</string>
+    <string name="editor_placeholder">Paste usernames here (one per line or separated)&#8230;\nExample:\n1. @ishaan\n@another_user</string>
+    <string name="editor_entries_count">%1$d items</string>
+    <string name="editor_entries_count_singular">1 item</string>
     <string name="editor_chars_count">%1$d chars</string>
-    <string name="action_format_lines">Format as lines</string>
+    <string name="editor_expand">Expand box</string>
+    <string name="editor_collapse">Collapse box</string>
+    <string name="action_format_lines">Format lines</string>
     <string name="action_clear">Clear</string>
     <string name="action_import_txt">Import TXT</string>
     <string name="action_select_all">Select all</string>
@@ -31,6 +33,7 @@
 
     <!-- Cleanup Filters -->
     <string name="section_cleanup_filters">Cleanup Filters</string>
+    <string name="cleanup_filters_summary">%1$d of 7 active &#8226; Tap to edit</string>
     <string name="filter_split_same_line_title">Split entries on the same line</string>
     <string name="filter_split_same_line_subtitle">Preserves $, #, _ and . inside entries</string>
     <string name="filter_separators_label">Separators</string>
@@ -65,12 +68,12 @@
 
     <!-- Queue Preview -->
     <string name="section_queue_preview">Queue Preview</string>
-    <string name="preview_empty">No entries ready. Paste text or import a .txt file above.</string>
+    <string name="preview_empty">No items ready. Paste usernames or import a .txt file below.</string>
     <string name="preview_show_all">Show all (%1$d)</string>
     <string name="preview_show_less">Show less</string>
 
     <!-- Playback Controls & Status -->
-    <string name="section_playback">Queue Playback</string>
+    <string name="section_playback">Playback</string>
     <string name="action_start">Start</string>
     <string name="action_pause">Pause</string>
     <string name="action_resume">Resume</string>
@@ -86,7 +89,7 @@
     <string name="remaining_entries_label">Remaining</string>
     <string name="countdown_ready_hint">Starts after %1$s</string>
     <string name="countdown_done">&#8212;</string>
-    <string name="clipboard_background_note">Android 10+ may restrict background clipboard writes on some devices while another app is active.</string>
+    <string name="clipboard_background_note">Note: Android 10+ may block background copying while another app is open.</string>
     <string name="clipboard_write_failed">Clipboard write was blocked or failed on entry %1$d. Return briefly to ClipQ or retry.</string>
 
     <!-- Notifications -->

@@ -1,5 +1,6 @@
 package com.ishaan.clipq.ui.components
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
@@ -19,6 +20,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.FormatListBulleted
 import androidx.compose.material.icons.outlined.Clear
 import androidx.compose.material.icons.outlined.ContentPaste
+import androidx.compose.material.icons.outlined.OpenInFull
+import androidx.compose.material.icons.outlined.CloseFullscreen
 import androidx.compose.material.icons.outlined.SelectAll
 import androidx.compose.material.icons.outlined.UploadFile
 import androidx.compose.material3.Icon
@@ -26,9 +29,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusEvent
@@ -57,6 +65,7 @@ fun QueueEditorSection(
 ) {
     val bringIntoViewRequester = remember { BringIntoViewRequester() }
     val coroutineScope = rememberCoroutineScope()
+    var isExpanded by rememberSaveable { mutableStateOf(false) }
 
     val entriesLabel = if (processedEntryCount == 1) {
         stringResource(R.string.editor_entries_count_singular)
@@ -84,7 +93,7 @@ fun QueueEditorSection(
             )
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
@@ -107,7 +116,11 @@ fun QueueEditorSection(
             onValueChange = onValueChange,
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 148.dp, max = 260.dp)
+                .animateContentSize()
+                .heightIn(
+                    min = if (isExpanded) 340.dp else 148.dp,
+                    max = if (isExpanded) 560.dp else 240.dp
+                )
                 .onFocusEvent { focusState ->
                     if (focusState.isFocused) {
                         coroutineScope.launch {
@@ -126,9 +139,40 @@ fun QueueEditorSection(
             },
             shape = MaterialTheme.shapes.medium,
             colors = clipQTextFieldColors(MaterialTheme.colorScheme),
-            minLines = 5,
-            maxLines = 10
+            minLines = if (isExpanded) 14 else 5,
+            maxLines = if (isExpanded) 30 else 10
         )
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End
+        ) {
+            TextButton(
+                onClick = { isExpanded = !isExpanded },
+                modifier = Modifier
+                    .heightIn(min = 40.dp)
+                    .testTag("editor_expand_toggle_button")
+            ) {
+                Icon(
+                    imageVector = if (isExpanded) {
+                        Icons.Outlined.CloseFullscreen
+                    } else {
+                        Icons.Outlined.OpenInFull
+                    },
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = if (isExpanded) {
+                        stringResource(R.string.editor_collapse)
+                    } else {
+                        stringResource(R.string.editor_expand)
+                    },
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
+        }
 
         FlowRow(
             modifier = Modifier.fillMaxWidth(),

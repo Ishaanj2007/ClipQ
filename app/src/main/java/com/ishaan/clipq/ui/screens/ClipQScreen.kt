@@ -118,24 +118,25 @@ fun ClipQScreen(
 
                 SectionDivider()
 
-                // 3. Username queue editor
-                QueueEditorSection(
-                    editorValue = uiState.editorValue,
-                    processedEntryCount = uiState.parsedEntries.size,
-                    onValueChange = onEditorValueChange,
-                    onFormatAsLines = onFormatAsLines,
-                    onPasteFromClipboard = onPasteFromClipboard,
-                    onImportTxt = onImportTxt,
-                    onSelectAll = onSelectAll,
-                    onClear = onClearEditor
+                // 3. Queue playback controls & live status (front and center)
+                PlaybackStatusSection(
+                    queueState = uiState.queueState,
+                    parsedEntryCount = uiState.parsedEntries.size,
+                    timerConfig = uiState.timerConfig,
+                    onStart = onStartQueue,
+                    onPause = onPauseQueue,
+                    onResume = onResumeQueue,
+                    onSkipNext = onSkipNext,
+                    onStop = onStopQueue
                 )
 
                 SectionDivider()
 
-                // 4. Queue cleanup filters
-                CleanupFiltersSection(
-                    config = uiState.filterConfig,
-                    onConfigChange = onFilterConfigChange
+                // 4. Live queue preview
+                QueuePreviewSection(
+                    entries = uiState.parsedEntries,
+                    copiedCount = uiState.queueState.copiedCount,
+                    isQueueActive = uiState.queueState.isActive
                 )
 
                 SectionDivider()
@@ -153,25 +154,24 @@ fun ClipQScreen(
 
                 SectionDivider()
 
-                // 6. Queue preview
-                QueuePreviewSection(
-                    entries = uiState.parsedEntries,
-                    copiedCount = uiState.queueState.copiedCount,
-                    isQueueActive = uiState.queueState.isActive
+                // 6. Expandable username queue editor
+                QueueEditorSection(
+                    editorValue = uiState.editorValue,
+                    processedEntryCount = uiState.parsedEntries.size,
+                    onValueChange = onEditorValueChange,
+                    onFormatAsLines = onFormatAsLines,
+                    onPasteFromClipboard = onPasteFromClipboard,
+                    onImportTxt = onImportTxt,
+                    onSelectAll = onSelectAll,
+                    onClear = onClearEditor
                 )
 
                 SectionDivider()
 
-                // 7 & 8. Main playback controls, queue progress & status
-                PlaybackStatusSection(
-                    queueState = uiState.queueState,
-                    parsedEntryCount = uiState.parsedEntries.size,
-                    timerConfig = uiState.timerConfig,
-                    onStart = onStartQueue,
-                    onPause = onPauseQueue,
-                    onResume = onResumeQueue,
-                    onSkipNext = onSkipNext,
-                    onStop = onStopQueue
+                // 7. Collapsible cleanup filters
+                CleanupFiltersSection(
+                    config = uiState.filterConfig,
+                    onConfigChange = onFilterConfigChange
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
